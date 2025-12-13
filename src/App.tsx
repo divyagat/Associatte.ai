@@ -1,24 +1,31 @@
-import Header from './components/Header';
-import HeroSection from './components/HeroSection';
-import SecondaryHero from './components/SecondaryHero';
-import FeaturesSection from './components/FeaturesSection';
-import StatsSection from './components/StatsSection';
-import CTASection from './components/CTASection';
-import LanguagesSection from './components/LanguagesSection';
-import Footer from './components/Footer';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
+import Header from "./components/Header";
+import HeroSection from "./components/HeroSection";
+import Footer from "./components/Footer";
+import AboutUs from "./components/AboutUs";
+import ContactUs from "./components/ContactUs";
+import PrivacyPolicy from "./components/PrivacyPolicy";
+// import ScrollToTop from "./components/ScrollToTop";
 
 function App() {
   return (
-    <div className="min-h-screen">
-      <Header />
-      <HeroSection />
-      <SecondaryHero />
-      <FeaturesSection />
-      <StatsSection />
-      <CTASection />
-      <LanguagesSection />
-      <Footer />
-    </div>
+    <Router>
+      <div className="min-h-screen flex flex-col">
+        <Header />
+
+        <Routes>
+          <Route path="/" element={<HeroSection />} />
+          <Route path="/AboutUs" element={<AboutUs/>}/>
+          <Route path="/ContactUs" element={<ContactUs/>}/>
+          <Route path="/PrivacyPolicy" element={<PrivacyPolicy/>}/>
+          
+        </Routes>
+
+        <Footer />
+        {/* <ScrollToTop/> */}
+      </div>
+    </Router>
   );
 }
 
