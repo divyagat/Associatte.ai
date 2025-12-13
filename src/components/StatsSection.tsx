@@ -1,75 +1,145 @@
-import { Calendar, Headphones, Languages, DollarSign, TrendingUp, Award } from 'lucide-react';
+export default function SupportedLanguages() {
+  const languages = [
+    {
+      native: "हिंदी",
+      name: "Hindi",
+      region: "North India",
+      highlight: true,
+    },
+    {
+      native: "मराठी",
+      name: "Marathi",
+      region: "Maharashtra",
+    },
+    {
+      native: "ગુજરાતી",
+      name: "Gujarati",
+      region: "Gujarat",
+    },
+    {
+      native: "ਪੰਜਾਬੀ",
+      name: "Punjabi",
+      region: "Punjab",
+    },
+    {
+      native: "বাংলা",
+      name: "Bengali",
+      region: "West Bengal",
+    },
+    {
+      native: "മലയാളം",
+      name: "Malayalam",
+      region: "Kerala",
+    },
+    {
+      native: "తెలుగు",
+      name: "Telugu",
+      region: "Andhra Pradesh",
+    },
+    {
+      native: "ಕನ್ನಡ",
+      name: "Kannada",
+      region: "Karnataka",
+    },
+    {
+      native: "தமிழ்",
+      name: "Tamil",
+      region: "Tamil Nadu",
+    },
+    {
+      native: "ଓଡ଼ିଆ",
+      name: "Odia",
+      region: "Odisha",
+    },
+    {
+      native: "অসমীয়া",
+      name: "Assamese",
+      region: "Assam",
+    },
+  ];
 
-const stats = [
-  {
-    icon: Calendar,
-    number: '50-70',
-    title: 'Weekly Appointments',
-    description: 'Consistent booking performance Across India.',
-  },
-  {
-    icon: Headphones,
-    number: '24/7',
-    title: 'Telecaller That Never Sleeps',
-    description: 'Deliver Instant, human-like conversations that your customers love.',
-  },
-  {
-    icon: Languages,
-    number: '11',
-    title: 'Indian Languages',
-    description: 'Including Hindi, Marathi, Tamil, Malayalam, Telugu, Kannada & more.',
-  },
-  {
-    icon: DollarSign,
-    number: '$10M+',
-    title: 'Client Revenue',
-    description: 'Trusted by enterprises in Dubai and international markets.',
-  },
-  {
-    icon: TrendingUp,
-    number: '98%',
-    title: 'Success Rate',
-    description: 'Call success rates on par or greater than human agents.',
-  },
-  {
-    icon: Award,
-    number: '1st',
-    title: 'Local Language AI Agent',
-    description: 'First ones to launch local language-speaking agents in India.',
-  },
-];
-
-export default function StatsSection() {
   return (
-    <section className="bg-white py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Numbers That Speak For Themselves
+    <section className="bg-[#fffafb] py-20">
+      <div className="max-w-7xl mx-auto px-4">
+
+        {/* Heading */}
+        <div className="text-center mb-14">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#3a0a32]">
+            Supported Languages
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Across India, our AI voice agents consistently deliver results that transform businesses and exceed expectations.
+          <p className="text-purple-700 mt-2">
+            All major Indian languages with native-level fluency
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {stats.map((stat, index) => (
+        {/* Language Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          {languages.map((lang, index) => (
             <div
               key={index}
-              className="bg-gradient-to-br from-purple-900 to-purple-950 rounded-2xl p-8 text-white transform hover:scale-105 transition-transform duration-300"
+              className={`
+                relative
+                rounded-2xl
+                p-6
+                text-center
+                shadow-lg
+                min-h-[170px]
+                flex flex-col justify-center
+                ${
+                  lang.highlight
+                    ? "bg-gradient-to-br from-[#b06ab3] to-[#7b337d]"
+                    : "bg-gradient-to-br from-[#5a1e50] to-[#3a0a32]"
+                }
+                text-white
+                hover:scale-105
+                transition-transform
+              `}
             >
-              <div className="mb-6">
-                <div className="w-12 h-12 bg-purple-700 bg-opacity-50 rounded-lg flex items-center justify-center">
-                  <stat.icon className="w-6 h-6" />
-                </div>
+              {/* Pioneer Badge */}
+              {lang.highlight && (
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-green-500 text-white text-xs px-3 py-1 rounded-full font-semibold">
+                  Pioneer
+                </span>
+              )}
+
+              <div className="text-3xl font-bold mb-2">
+                {lang.native}
               </div>
 
-              <div className="text-4xl font-bold mb-2">{stat.number}</div>
-              <h3 className="text-xl font-semibold mb-3">{stat.title}</h3>
-              <p className="text-purple-200 leading-relaxed">{stat.description}</p>
+              <div className="font-semibold">
+                {lang.name}
+              </div>
+
+              <div className="text-sm text-purple-200 mt-1">
+                {lang.region}
+              </div>
             </div>
           ))}
         </div>
+
+        {/* Bottom Highlight Banner */}
+        <div className="mt-20">
+          <div
+            className="
+              bg-gradient-to-r from-[#5a1e50] via-[#3a0a32] to-black
+              rounded-2xl
+              px-6 py-12
+              text-center
+              shadow-xl
+            "
+          >
+            <h3 className="text-xl md:text-2xl font-bold text-white mb-3">
+              🏆 First ones to launch Indian AI Voice Agents in Hindi 🏆
+            </h3>
+
+            <p className="text-purple-200 max-w-4xl mx-auto text-sm md:text-base">
+              We pioneered local language-speaking AI agents, revolutionizing
+              customer engagement across India. Our agents understand local
+              dialects, customs, and business practices perfectly.
+            </p>
+          </div>
+        </div>
+
       </div>
     </section>
   );

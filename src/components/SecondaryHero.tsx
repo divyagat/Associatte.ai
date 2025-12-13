@@ -1,47 +1,111 @@
-export default function SecondaryHero() {
+import {
+  Clock,
+  Rocket,
+  ShieldCheck,
+  Languages,
+  Smile,
+  CheckCircle,
+} from "lucide-react";
+
+export default function FeaturesSection() {
   return (
-    <section className="bg-gradient-to-br from-gray-800 via-gray-700 to-purple-900 text-white py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
-              AI Voice Agents That Sell Like Humans
-            </h2>
+    <section className="bg-[#fff7fb] py-20">
+      <div className="max-w-7xl mx-auto px-4">
 
-            <p className="text-lg text-gray-300 leading-relaxed">
-              Associate AI is your dedicated, 24/7 AI sales associate, engineered to unlock unprecedented market reach and performance. We pioneered online-speaking AI fluency across 11+ Indian languages, delivering human-level engagement and perfect cultural accuracy. Forget slow setups: deploy our enterprise-grade AI agents in minutes, achieving +98 human-level accuracy while consistently booking 50-70 qualified appointments weekly.
-            </p>
+        {/* Heading */}
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#4b145c]">
+            Revolutionary Features That <br /> Drive Real Results
+          </h2>
 
-            <div className="pt-4">
-              <p className="text-sm text-gray-400 mb-4">
-                India & International Markets | $10M+ Revenue Clients
-              </p>
+          <p className="mt-4 text-[#7a3b7d]">
+            Our AI voice agents don’t just talk – they understand, engage,
+            and convert. Built with cutting-edge technology and proven
+            in real-world scenarios.
+          </p>
+        </div>
 
-              <div className="bg-white rounded-lg p-1 flex items-center max-w-md">
-                <input
-                  type="text"
-                  placeholder="Enter Your Contact to Quick Connect With Us"
-                  className="flex-1 px-4 py-3 text-gray-900 outline-none rounded-l-lg"
-                />
-                <button className="bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors whitespace-nowrap">
-                  Submit
-                </button>
-              </div>
-            </div>
-          </div>
+        {/* Cards Grid */}
+        <div
+          className="
+            grid
+            grid-cols-1
+            sm:grid-cols-2
+            lg:grid-cols-3
+            gap-8 sm:gap-10 lg:gap-16
+            mx-0 sm:mx-6 lg:mx-24
+          "
+        >
+          <FeatureCard
+            icon={<Smile size={42} />}
+            title="Human-Like Conversations"
+            desc="Every second curated to add value – no wasted time. Our AI agents engage naturally and build genuine rapport."
+          />
 
-          <div className="flex justify-center items-center">
-            <div className="relative">
-              <div className="w-64 h-64 md:w-80 md:h-80 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full opacity-20 blur-3xl absolute -inset-4"></div>
-              <div className="relative bg-gradient-to-br from-gray-700 to-purple-700 rounded-3xl p-8">
-                <div className="w-48 h-48 md:w-64 md:h-64 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
-                  <div className="text-6xl">🤖</div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <FeatureCard
+            icon={<CheckCircle size={42} />}
+            title="Proven Results"
+            desc="50–70 appointments booked weekly with success rates matching or exceeding human agents."
+          />
+
+          <FeatureCard
+            icon={<Clock size={42} />}
+            title="24/7 Availability"
+            desc="Your AI voice agents work round the clock, never missing a potential customer or opportunity."
+          />
+
+          <FeatureCard
+            icon={<ShieldCheck size={42} />}
+            title="Enterprise Grade"
+            desc="Trusted by companies making $10M+ revenue. Secure, reliable, and scalable for any business size."
+          />
+
+          <FeatureCard
+            icon={<Rocket size={42} />}
+            title="Lightning Fast Setup"
+            desc="Deploy your AI voice agents in minutes, not months. Start booking appointments immediately."
+          />
+
+          <FeatureCard
+            icon={<Languages size={42} />}
+            title="Multi-Language Native"
+            desc="First to launch local language-speaking agents in India. Now supporting 11 Indian languages natively."
+          />
         </div>
       </div>
     </section>
+  );
+}
+
+/* Feature Card */
+function FeatureCard({ icon, title, desc }) {
+  return (
+    <div
+      className="
+        rounded-2xl
+        min-h-[340px]
+        p-10
+        text-center text-white
+        bg-gradient-to-br from-[#2b2b2b] via-[#4b145c] to-[#6b2c6f]
+        shadow-lg
+        hover:scale-105
+        transition-transform duration-300
+        flex flex-col justify-between
+      "
+    >
+      <div>
+        <div className="flex justify-center mb-6 text-yellow-300">
+          {icon}
+        </div>
+
+        <h3 className="text-xl font-semibold mb-4">
+          {title}
+        </h3>
+
+        <p className="text-sm text-purple-100 leading-relaxed">
+          {desc}
+        </p>
+      </div>
+    </div>
   );
 }
